@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кемпинги Ленинградской области — учебное бронирование</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Кемпинги Ленинградской области</h1>
+    <p class="demo-note">Учебное демо · бронирования сохраняются только в этом браузере</p>
+  </header>
+
+  <main class="layout">
+    <details class="panel filters" id="filters-panel" open>
+      <summary>
+        <span class="filter-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18M6 12h12M10 20h4"/></svg>
+        </span>
+        Фильтры
+      </summary>
+      <div class="filters-body">
+        <div class="filter-row">
+          <label for="filter-guests">Гостей не меньше</label>
+          <input type="number" id="filter-guests" min="1" max="6" value="1">
+        </div>
+        <div class="filter-row">
+          <label for="filter-price">Цена до (₽/ночь)</label>
+          <input type="number" id="filter-price" min="0" step="500" value="15000">
+        </div>
+        <div class="filter-row">
+          <label for="filter-type">Тип размещения</label>
+          <select id="filter-type">
+            <option value="all">Все типы</option>
+            <option value="tent">Палатка</option>
+            <option value="house">Домик</option>
+          </select>
+        </div>
+        <div class="filter-row">
+          <button type="button" id="reset-filters" class="btn btn-secondary">Сбросить</button>
+        </div>
+      </div>
+      <p id="filter-status" class="status" role="status" aria-live="polite"></p>
+    </details>
+
+    <section class="panel map-panel" aria-labelledby="map-title">
+      <h2 id="map-title">Карта</h2>
+      <div id="map" role="application" aria-label="Карта кемпингов"></div>
+      <div class="map-legend">
+        <div class="legend-block">
+          <div class="legend-title">Тип размещения</div>
+          <div class="legend-items">
+            <span class="legend-item">
+              <span class="legend-icon" style="background:#2f7d5c;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20L12 4l9 16H3z"/><path d="M12 4v16"/></svg>
+              </span>Палатка
+            </span>
+            <span class="legend-item">
+              <span class="legend-icon" style="background:#2f7d5c;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V10z"/></svg>
+              </span>Домик
+            </span>
+          </div>
+        </div>
+        <div class="legend-block">
+          <div class="legend-title">Статус</div>
+          <div class="legend-items">
+            <span class="legend-item"><span class="legend-icon free"></span>Свободно</span>
+            <span class="legend-item"><span class="legend-icon selected"></span>Выбрано</span>
+            <span class="legend-item"><span class="legend-icon busy"></span>Занято</span>
+          </div>
+        </div>
+      </div>
+      <p class="map-attribution">
+        Карта: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors
+      </p>
+    </section>
+
+    <section class="panel list-panel" aria-labelledby="list-title">
+      <h2 id="list-title">Список кемпингов</h2>
+      <p id="list-empty" class="empty-hint" hidden>Ничего не найдено. Попробуйте изменить фильтры.</p>
+      <ul id="places-list" class="places-list" aria-label="Список кемпингов"></ul>
+    </section>
+
+    <section class="panel details-panel" aria-labelledby="details-title">
+      <h2 id="details-title">Выбранный кемпинг</h2>
+      <div id="place-details" class="place-details"></div>
+    </section>
+
+    <section class="panel bookings-panel" aria-labelledby="bookings-title">
+      <h2 id="bookings-title">Мои брони</h2>
+      <p id="bookings-empty" class="hint">Пока нет бронирований. Выберите кемпинг и оформите бронь — она появится здесь.</p>
+      <ul id="bookings-list" class="bookings-list"></ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="alert" aria-live="assertive" hidden></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
